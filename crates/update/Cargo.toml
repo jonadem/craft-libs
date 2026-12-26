@@ -35,9 +35,9 @@ semver = { version = "1", features = ["serde"] }
 
 [dev-dependencies]
 flate2 = "1"
-egui_kittest = "0.37"
+egui_kittest = "0.35"
 # egui's own Hack and Ubuntu Light for the screenshots (egui is built without default fonts).
-epaint_default_fonts = "0.37"
+epaint_default_fonts = "0.35"
 
 [target.'cfg(unix)'.dependencies]
 flate2 = "1"

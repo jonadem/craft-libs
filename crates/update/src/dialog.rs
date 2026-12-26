@@ -128,7 +128,7 @@ impl StartupPrompt {
         let t = self.translate;
         let version = self.release.version_label();
 
-        egui::Area::new(egui::Id::unique("craft_update.startup_prompt"))
+        egui::Area::new(egui::Id::new("craft_update.startup_prompt"))
             .anchor(Align2::CENTER_CENTER, Vec2::ZERO)
             .order(egui::Order::Foreground)
             .show(ctx, |ui| {
@@ -189,7 +189,7 @@ impl StartupPrompt {
                             // Body text, so it reads on any card; the underline carries the accent.
                             let whats_new = t("What's new", &[]);
                             let link = ui.add(egui::Label::new(RichText::new(&whats_new).size(11.5).color(text_primary)).sense(egui::Sense::click()));
-                            link.widget_info(|| egui::WidgetInfo::labeled(egui::Role::Link, true, &whats_new));
+                            link.widget_info(|| egui::WidgetInfo::labeled(egui::WidgetType::Link, true, &whats_new));
                             let y = link.rect.bottom() - 0.5;
                             ui.painter()
                                 .line_segment([egui::pos2(link.rect.left(), y), egui::pos2(link.rect.right(), y)], egui::Stroke::new(1.0, fill));
@@ -306,7 +306,7 @@ impl Palette {
 /// it was clicked (a click outside the card).
 fn backdrop(ctx: &egui::Context) -> bool {
     let screen_rect = ctx.content_rect();
-    egui::Area::new(egui::Id::unique("craft_update_backdrop"))
+    egui::Area::new(egui::Id::new("craft_update_backdrop"))
         .order(egui::Order::Middle)
         .fixed_pos(screen_rect.min)
         .show(ctx, |ui| {
@@ -372,7 +372,7 @@ fn card_header(ui: &mut egui::Ui, app: &App, pal: &Palette, t: Translate, update
         ui.with_layout(Layout::right_to_left(Align::Min), |ui| {
             // Two strokes, not a "✕" glyph: none of the bundled faces has U+2715.
             let (rect, close) = ui.allocate_exact_size(Vec2::splat(18.0), egui::Sense::click());
-            close.widget_info(|| egui::WidgetInfo::labeled(egui::Role::Button, true, t("Close", &[])));
+            close.widget_info(|| egui::WidgetInfo::labeled(egui::WidgetType::Button, true, t("Close", &[])));
             let color = if close.hovered() { text_primary } else { text_muted };
             let (center, reach) = (rect.center(), 4.5);
             let stroke = egui::Stroke::new(1.5, color);
@@ -449,7 +449,7 @@ impl CheckResultDialog {
         let pal = Palette::new(ctx, self.app);
         let Palette { card_bg, border_color, text_primary, text_muted, fill, on_fill, alert, .. } = pal;
         let t = self.translate;
-        egui::Area::new(egui::Id::unique("craft_update.check_result")).anchor(Align2::CENTER_CENTER, Vec2::ZERO).order(egui::Order::Foreground).show(
+        egui::Area::new(egui::Id::new("craft_update.check_result")).anchor(Align2::CENTER_CENTER, Vec2::ZERO).order(egui::Order::Foreground).show(
             ctx,
             |ui| {
                 egui::Frame::new()
@@ -611,7 +611,7 @@ const ICON_MAX_SIDE: u32 = 1024;
 /// it doesn't decode, and the prompt shows the app's initial instead.
 fn icon_texture(ctx: &egui::Context, app: &App) -> Option<egui::TextureHandle> {
     let png = app.icon_png?;
-    let id = egui::Id::unique(("craft_update.icon", app.id));
+    let id = egui::Id::new(("craft_update.icon", app.id));
     if let Some(cached) = ctx.data(|d| d.get_temp::<Option<egui::TextureHandle>>(id)) {
         return cached;
     }
